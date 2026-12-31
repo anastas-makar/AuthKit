@@ -33,7 +33,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "pro.progr"
             artifactId = "auth-kit"
-            version = "0.1.0-alpha"
+            version = "0.1.1-alpha"
             afterEvaluate { from(components["release"]) }
         }
     }

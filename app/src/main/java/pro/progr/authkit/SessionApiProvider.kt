@@ -14,6 +14,11 @@ object SessionApiProvider {
             "Auth API base URL must use HTTPS and end with /"
         }
         val http = OkHttpClient.Builder()
+            .followSslRedirects(false)
+            .addInterceptor { chain ->
+                if (!chain.request().url.isHttps) throw java.io.IOException("HTTPS required")
+                chain.proceed(chain.request())
+            }
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
